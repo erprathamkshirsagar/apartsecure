@@ -1,0 +1,32 @@
+{% extends 'partial/base.html' %}
+
+{% block content %}
+
+<div class="society-container">
+
+{% for s in societies %}
+<div class="society-card">
+
+    <div class="society-left">
+        <a href="{{ s.image1.url }}" target="_blank">
+            <img src="{{ s.image1.url }}" class="society-img">
+        </a>
+    </div>
+
+    <div class="society-center">
+        <h3>{{ s.society_name }}</h3>
+        <p>{{ s.address }}</p>
+    </div>
+
+    <div class="society-right">
+        <a href="{% url 'manage_society' s.id %}">
+            <button class="manage-btn">MANAGE</button>
+        </a>
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

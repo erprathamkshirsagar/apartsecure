@@ -1,0 +1,173 @@
+<div class="sidebar" id="sidebar">
+
+    <!-- ================= BUILDER ================= -->
+
+    {% if request.path != '/builder-business/' %}
+
+    {% if request.session.user_role == "Builder" %}
+
+      <a href="{% url 'dashboard' %}" class="{% if request.path == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="{% url 'register_society' %}" class="{% if 'register' in request.path %}active{% endif %}">
+        <i class="bi bi-building-add"></i>
+        <span>Register Society</span>
+    </a>
+
+    <a href="{% url 'societies' %}" class="{% if 'societies' in request.path %}active{% endif %}">
+        <i class="bi bi-buildings"></i>
+        <span>Manage Society</span>
+    </a>
+
+    <a href="#" class="{% if 'sell' in request.path %}active{% endif %}">
+        <i class="bi bi-cash-coin"></i>
+        <span>Sell Block</span>
+    </a>
+
+    <a href="#" class="{% if 'notification' in request.path %}active{% endif %}">
+        <i class="bi bi-bell"></i>
+        <span>Notifications</span>
+    </a>
+
+    <a href="#" class="{% if 'security' in request.path %}active{% endif %}">
+        <i class="bi bi-shield-lock"></i>
+        <span>Security Manage</span>
+    </a>
+
+    <a href="#" class="{% if 'health' in request.path %}active{% endif %}">
+        <i class="bi bi-heart-pulse"></i>
+        <span>Health</span>
+    </a>
+
+    <a href="#" class="{% if 'help' in request.path %}active{% endif %}">
+        <i class="bi bi-question-circle"></i>
+        <span>Help</span>
+    </a>
+
+
+    {% endif %}
+    {% endif %}
+
+
+    <!-- ================= RESIDENT ================= -->
+   {% if request.session.user_role == "Resident" %}
+
+<a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+    <i class="bi bi-house-door"></i>
+    <span>Dashboard</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-building"></i>
+    <span>Property</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-people-fill"></i>
+    <span>Family Details</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-car-front"></i>
+    <span>Manage Vehicles</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-person-badge"></i>
+    <span>Guests</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-megaphone"></i>
+    <span>Notices</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-heart-pulse"></i>
+    <span>Health</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-question-circle"></i>
+    <span>Help</span>
+</a>
+
+<a href="#">
+    <i class="bi bi-exclamation-triangle"></i>
+    <span>Raise Complaint</span>
+</a>
+
+{% endif %}
+
+
+    <!-- ================= SECURITY ================= -->
+    {% if request.session.user_role == "Security" %}
+
+    <a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+        <i class="bi bi-shield-check"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <!-- Visitors -->
+    <a href="#">
+        <i class="bi bi-person-plus"></i>
+        <span>Visitor Entry</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-person-dash"></i>
+        <span>Visitor Exit</span>
+    </a>
+
+    <!-- Staff -->
+    <a href="#">
+        <i class="bi bi-person-badge"></i>
+        <span>Staff Entry</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-person-badge-fill"></i>
+        <span>Staff Exit</span>
+    </a>
+
+    <!-- Logs & Records -->
+    <a href="#">
+        <i class="bi bi-clock-history"></i>
+        <span>Entry Logs</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-calendar-check"></i>
+        <span>Attendance</span>
+    </a>
+
+    <!-- Information -->
+    <a href="#">
+        <i class="bi bi-heart-pulse"></i>
+        <span>Health</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-people"></i>
+        <span>Resident Data</span>
+    </a>
+
+    <a href="#">
+        <i class="bi bi-bell"></i>
+        <span>Notify</span>
+    </a>
+
+    {% endif %}
+
+
+    <hr class="sidebar-divider">
+
+    <!-- COMMON LOGOUT -->
+    <a href="{% url 'logout' %}" class="logout">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Logout</span>
+    </a>
+
+</div>

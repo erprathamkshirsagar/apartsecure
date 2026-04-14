@@ -1,0 +1,59 @@
+{% extends 'partial/base.html' %}
+
+
+{% block content %}
+	
+<div class="society-container">
+    <div class="logo">Register Society</div>
+
+    <form method="POST" enctype="multipart/form-data" class="login-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Society Name</label>
+            <input type="text" name="society_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="address" id="address" required></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" id="city" required>
+            </div>
+        </div>
+
+        <!-- Hidden Latitude & Longitude -->
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+
+        <div class="form-group">
+            <label>Image 1</label>
+            <input type="file" name="image1" accept="image/*" required>
+        </div>
+
+        <div class="form-group">
+            <label>Image 2</label>
+            <input type="file" name="image2" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label>Image 3</label>
+            <input type="file" name="image3" accept="image/*">
+        </div>
+
+
+        
+        <div class="form-group">
+            <label>Image 4</label>
+            <input type="file" name="image3" accept="image/*">
+        </div>
+        <button type="submit" class="login-btn">Register Society</button>
+    </form>
+</div>
+
+
+{% endblock %}
